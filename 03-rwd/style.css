@@ -2,6 +2,14 @@
 
 body {
     margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "top"
+        "menu"
+        "content"
+        "note"
+        "bottom";
     background: #f7f8ef;
     color: #233127;
     font: 16px/1.5 Arial, sans-serif;
@@ -13,21 +21,17 @@ header, footer {
     color: white;
 }
 
+nav, main, aside { padding: 12px; }
+
+header { grid-area: top; }
+nav { grid-area: menu; }
+main { grid-area: content; }
+aside { grid-area: note; background: #f0eccf; }
+footer { grid-area: bottom; }
+
 h1 { margin: 0; font-size: 25.6px; }
 h2 { margin-top: 0; font-size: 19.2px; }
 footer a { color: white; }
-
-[class*="col-"] {
-    float: left;
-    width: 100%;
-    padding: 12px;
-}
-
-.row::after {
-    content: "";
-    display: table;
-    clear: both;
-}
 
 nav a {
     display: block;
@@ -38,7 +42,6 @@ nav a {
 }
 
 nav a[aria-current="page"] { font-weight: bold; }
-aside { background: #f0eccf; }
 
 .cards {
     display: grid;
@@ -63,15 +66,27 @@ article img {
 }
 
 @media (min-width: 600px) {
-    .col-s-3 { width: 25%; }
-    .col-s-9 { width: 75%; }
-    .col-s-12 { width: 100%; }
+    body {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+        grid-template-areas:
+            "top top"
+            "menu content"
+            "menu note"
+            "bottom bottom";
+    }
+
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 768px) {
-    .col-3 { width: 25%; }
-    .col-6 { width: 50%; }
-    .col-3, .col-6 { padding: 16px; }
+    body {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-areas:
+            "top top top"
+            "menu content note"
+            "bottom bottom bottom";
+    }
+
+    nav, main, aside { padding: 16px; }
     h1 { font-size: 32px; }
 }
